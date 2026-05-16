@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HiPo Edge Self-Assessment | HiPo People</title>
+<meta name="description" content="Discover your HiPo Edge. A 16-question leadership self-assessment across four dimensions: Evaluate, Develop, Grow, and Elevate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#F8F9FB;color:#1a1a1a;min-height:100vh;}
+.page{max-width:620px;margin:0 auto;padding:2rem 1.25rem 4rem;}
+.logo-bar{display:flex;align-items:center;gap:10px;margin-bottom:2.5rem;}
+.logo-dot{width:10px;height:10px;border-radius:50%;background:#1B3A6B;}
+.logo-text{font-size:13px;font-weight:600;color:#6b7280;letter-spacing:0.09em;text-transform:uppercase;}
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* Intro */
+.hero-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#9ca3af;margin-bottom:0.75rem;}
+.hero-title{font-size:32px;font-weight:600;color:#111827;line-height:1.2;margin-bottom:1rem;}
+.hero-title span{color:#1B3A6B;}
+.hero-sub{font-size:15px;color:#6b7280;line-height:1.7;margin-bottom:2rem;}
+.edge-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:2rem;}
+.edge-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem;}
+.edge-letter{font-size:22px;font-weight:600;margin-bottom:2px;}
+.edge-name{font-size:12px;font-weight:600;color:#6b7280;margin-bottom:4px;}
+.edge-desc{font-size:11px;color:#9ca3af;line-height:1.5;}
+.e-color{color:#1B3A6B;}.d-color{color:#0F6E56;}.g-color{color:#854F0B;}.el-color{color:#A32D2D;}
+
+/* Lead form */
+.lead-form{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;}
+.lead-title{font-size:15px;font-weight:600;color:#111827;margin-bottom:0.25rem;}
+.lead-sub{font-size:13px;color:#6b7280;margin-bottom:1.25rem;line-height:1.6;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.field-row.full{grid-template-columns:1fr;}
+.field-label{font-size:12px;font-weight:500;color:#374151;margin-bottom:5px;display:block;}
+input[type=text],input[type=email]{width:100%;padding:10px 12px;font-size:14px;font-family:'DM Sans',sans-serif;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#111827;outline:none;transition:border-color 0.15s;}
+input[type=text]:focus,input[type=email]:focus{border-color:#1B3A6B;box-shadow:0 0 0 3px rgba(27,58,107,0.08);}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#1B3A6B;color:#fff;border:none;border-radius:10px;padding:13px 20px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background 0.15s;}
+.btn-primary:hover{background:#14305a;}
+.btn-primary:disabled{opacity:0.45;cursor:not-allowed;}
+.err{font-size:12px;color:#dc2626;margin-top:8px;display:none;}
+
+/* Progress */
+.progress-wrap{margin-bottom:1.75rem;}
+.progress-meta{display:flex;justify-content:space-between;font-size:12px;color:#9ca3af;margin-bottom:6px;}
+.progress-track{height:5px;background:#e5e7eb;border-radius:3px;}
+.progress-fill{height:5px;border-radius:3px;background:#1B3A6B;transition:width 0.4s ease;}
+
+/* Section header */
+.section-header{margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid #f3f4f6;}
+.section-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:0.625rem;}
+.tag-e{background:#EBF4FF;color:#1B3A6B;}.tag-d{background:#E1F5EE;color:#0F6E56;}.tag-g{background:#FEF3E2;color:#854F0B;}.tag-el{background:#FEE2E2;color:#A32D2D;}
+.section-title{font-size:19px;font-weight:600;color:#111827;margin-bottom:4px;}
+.section-desc{font-size:13px;color:#9ca3af;}
+
+/* Questions */
+.question-block{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1.25rem;margin-bottom:12px;}
+.q-num{font-size:11px;color:#9ca3af;margin-bottom:6px;}
+.question-text{font-size:14px;color:#111827;line-height:1.65;margin-bottom:1rem;}
+.scale-row{display:flex;gap:6px;}
+.scale-btn{flex:1;border:1px solid #e5e7eb;border-radius:8px;padding:9px 4px;text-align:center;cursor:pointer;font-size:14px;font-weight:600;color:#9ca3af;background:#fff;font-family:'DM Sans',sans-serif;transition:all 0.12s;}
+.scale-btn:hover{border-color:#1B3A6B;color:#1B3A6B;}
+.sel-e{background:#EBF4FF;border-color:#1B3A6B;color:#1B3A6B;}
+.sel-d{background:#E1F5EE;border-color:#0F6E56;color:#0F6E56;}
+.sel-g{background:#FEF3E2;border-color:#854F0B;color:#854F0B;}
+.sel-el{background:#FEE2E2;border-color:#A32D2D;color:#A32D2D;}
+.scale-labels{display:flex;justify-content:space-between;font-size:10px;color:#d1d5db;margin-top:5px;padding:0 2px;}
+
+/* Nav */
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;}
+.btn-back{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:10px 18px;font-size:13px;font-weight:500;color:#6b7280;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.12s;}
+.btn-back:hover{border-color:#9ca3af;color:#374151;}
+.btn-next{background:#1B3A6B;color:#fff;border:none;border-radius:8px;padding:11px 22px;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background 0.15s;}
+.btn-next:hover{background:#14305a;}
+.btn-next:disabled{opacity:0.4;cursor:not-allowed;}
+
+/* Results */
+.results-top{text-align:center;padding:1.5rem 0 1.25rem;border-bottom:1px solid #f3f4f6;margin-bottom:1.5rem;}
+.res-name{font-size:13px;color:#9ca3af;margin-bottom:4px;}
+.res-title{font-size:24px;font-weight:600;color:#111827;margin-bottom:0.625rem;}
+.res-summary{font-size:14px;color:#6b7280;line-height:1.7;max-width:480px;margin:0 auto;}
+.total-band{background:#1B3A6B;border-radius:14px;padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;}
+.total-label{font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:2px;}
+.total-sub{font-size:11px;color:rgba(255,255,255,0.45);}
+.total-val{font-size:36px;font-weight:600;color:#fff;line-height:1;}
+.total-max{font-size:14px;color:rgba(255,255,255,0.5);}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem;}
+.score-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem 1.1rem;}
+.score-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;}
+.score-label{font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;}
+.score-val{font-size:20px;font-weight:600;}
+.score-track{height:4px;background:#f3f4f6;border-radius:2px;margin-bottom:6px;}
+.score-fill{height:4px;border-radius:2px;}
+.score-desc{font-size:11px;color:#9ca3af;line-height:1.5;}
+.sc-e .score-label,.sc-e .score-val{color:#1B3A6B;}.sc-e .score-fill{background:#1B3A6B;}
+.sc-d .score-label,.sc-d .score-val{color:#0F6E56;}.sc-d .score-fill{background:#0F6E56;}
+.sc-g .score-label,.sc-g .score-val{color:#854F0B;}.sc-g .score-fill{background:#854F0B;}
+.sc-el .score-label,.sc-el .score-val{color:#A32D2D;}.sc-el .score-fill{background:#A32D2D;}
+.insight-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:10px;}
+.insight-label{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;margin-bottom:6px;}
+.insight-text{font-size:14px;color:#374151;line-height:1.7;}
+.reflection-card{background:#EBF4FF;border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;}
+.reflection-title{font-size:14px;font-weight:600;color:#1B3A6B;margin-bottom:0.875rem;}
+.reflection-item{display:flex;gap:10px;margin-bottom:0.75rem;font-size:13px;color:#374151;line-height:1.65;}
+.reflection-item:last-child{margin-bottom:0;}
+.r-dot{width:6px;height:6px;border-radius:50%;background:#1B3A6B;margin-top:7px;flex-shrink:0;}
+.cta-wrap{text-align:center;margin-bottom:2rem;}
+.btn-cta{display:inline-flex;align-items:center;gap:8px;background:#1B3A6B;color:#fff;border:none;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;text-decoration:none;}
+.btn-cta:hover{background:#14305a;}
+.footer{text-align:center;padding-top:1.5rem;border-top:1px solid #e5e7eb;}
+.footer p{font-size:12px;color:#9ca3af;}
+.footer a{color:#1B3A6B;text-decoration:none;}
+
+@media(max-width:480px){
+  .edge-grid{grid-template-columns:1fr 1fr;}
+  .field-row{grid-template-columns:1fr;}
+  .score-grid{grid-template-columns:1fr 1fr;}
+  .hero-title{font-size:26px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="logo-bar">
+    <div class="logo-dot"></div>
+    <span class="logo-text">HiPo People</span>
+  </div>
+
+  <!-- INTRO SCREEN -->
+  <div class="screen active" id="s-intro">
+    <p class="hero-label">Leadership Self-Assessment</p>
+    <h1 class="hero-title">Discover Your<br><span>HiPo Edge</span></h1>
+    <p class="hero-sub">High potentials don't just work hard — they work with clarity. This 16-question assessment identifies where your leadership strengths are sharpest and where your greatest growth opportunities lie.</p>
+    <div class="edge-grid">
+      <div class="edge-card"><div class="edge-letter e-color">E</div><div class="edge-name">Evaluate</div><div class="edge-desc">Self-awareness and reflection on strengths, values, and challenges</div></div>
+      <div class="edge-card"><div class="edge-letter d-color">D</div><div class="edge-name">Develop</div><div class="edge-desc">Building skills, knowledge, and experiences to enhance performance</div></div>
+      <div class="edge-card"><div class="edge-letter g-color">G</div><div class="edge-name">Grow</div><div class="edge-desc">Applying learning to achieve results and expand influence</div></div>
+      <div class="edge-card"><div class="edge-letter el-color">E</div><div class="edge-name">Elevate</div><div class="edge-desc">Leading others, creating impact, and contributing to organizational success</div></div>
+    </div>
+    <div class="lead-form">
+      <p class="lead-title">Enter your details to get started</p>
+      <p class="lead-sub">Your personalized results will be displayed at the end. We'll follow up with additional resources to support your development.</p>
+      <div class="field-row">
+        <div><label class="field-label" for="f-first">First name</label><input type="text" id="f-first" placeholder="First name"></div>
+        <div><label class="field-label" for="f-last">Last name</label><input type="text" id="f-last" placeholder="Last name"></div>
+      </div>
+      <div class="field-row full"><label class="field-label" for="f-email">Work email</label><input type="email" id="f-email" placeholder="you@company.com"></div>
+      <p class="err" id="lead-err">Please complete all fields with a valid email before continuing.</p>
+    </div>
+    <button class="btn-primary" onclick="startAssessment()">Begin Assessment &rarr;</button>
+  </div>
+
+  <!-- QUESTIONS SCREEN -->
+  <div class="screen" id="s-questions">
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="prog-label">Section 1 of 4</span><span id="prog-pct">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div class="section-header">
+      <span class="section-tag" id="sec-tag"></span>
+      <p class="section-title" id="sec-title"></p>
+      <p class="section-desc" id="sec-desc"></p>
+    </div>
+    <div id="q-container"></div>
+    <div class="nav-row">
+      <button class="btn-back" id="btn-back" onclick="prevSection()">&#8592; Back</button>
+      <button class="btn-next" id="btn-next" onclick="nextSection()" disabled>Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div class="screen" id="s-results">
+    <div class="results-top">
+      <p class="res-name" id="res-name"></p>
+      <p class="res-title">Your HiPo Edge Profile</p>
+      <p class="res-summary" id="res-summary"></p>
+    </div>
+    <div class="total-band">
+      <div><p class="total-label">Overall HiPo Edge Score</p><p class="total-sub">Out of 80 possible points</p></div>
+      <div style="text-align:right;"><span class="total-val" id="res-total"></span><span class="total-max"> /80</span></div>
+    </div>
+    <div class="score-grid" id="score-grid"></div>
+    <div class="insight-card"><p class="insight-label">Your strongest dimension</p><p class="insight-text" id="res-strength"></p></div>
+    <div class="insight-card" style="margin-bottom:1.5rem;"><p class="insight-label">Your greatest growth opportunity</p><p class="insight-text" id="res-growth"></p></div>
+    <div class="reflection-card">
+      <p class="reflection-title">Reflection prompts for your next 30 days</p>
+      <div class="reflection-item"><div class="r-dot"></div><span>Which specific behaviors in your lowest-scoring dimension can you act on this week?</span></div>
+      <div class="reflection-item"><div class="r-dot"></div><span>Who in your organization could mentor or challenge you in your growth area?</span></div>
+      <div class="reflection-item"><div class="r-dot"></div><span>How does your current development plan address your highest-priority gap?</span></div>
+      <div class="reflection-item"><div class="r-dot"></div><span>What one stretch opportunity could you pursue in the next 30 days?</span></div>
+    </div>
+    <div class="cta-wrap">
+      <a class="btn-cta" href="https://hipopeople.com/page/services">Work With Scott &rarr;</a>
+    </div>
+    <div class="footer">
+      <p>&copy; HiPo People &nbsp;&middot;&nbsp; <a href="https://hipopeople.com">hipopeople.com</a> &nbsp;&middot;&nbsp; <a href="mailto:info@hipopeople.com">info@hipopeople.com</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const sections=[
+  {id:'e',tag:'Evaluate',tagClass:'tag-e',selClass:'sel-e',title:'Evaluate — Self-Awareness & Reflection',desc:'Rate each statement from 1 (strongly disagree) to 5 (strongly agree) based on your current confidence or consistency.',questions:['I regularly seek feedback from peers or mentors to understand my strengths and blind spots.','I have a clear understanding of what motivates and energizes me at work.','I can articulate my personal and professional values.','I take time to reflect on my progress and learning experiences.']},
+  {id:'d',tag:'Develop',tagClass:'tag-d',selClass:'sel-d',title:'Develop — Skill Building & Learning',desc:'Rate each statement from 1 (strongly disagree) to 5 (strongly agree) based on your current confidence or consistency.',questions:['I actively pursue opportunities to learn new skills or gain knowledge.','I create a personal development plan and track my progress against it.','I take initiative to address performance gaps in my current role.','I seek challenges that push me out of my comfort zone.']},
+  {id:'g',tag:'Grow',tagClass:'tag-g',selClass:'sel-g',title:'Grow — Performance & Influence',desc:'Rate each statement from 1 (strongly disagree) to 5 (strongly agree) based on your current confidence or consistency.',questions:['I demonstrate consistent performance and deliver measurable results.','I am seen by others as someone who adds value to projects or teams.','I build relationships that support collaboration and mutual success.','I align my work with organizational goals and priorities.']},
+  {id:'el',tag:'Elevate',tagClass:'tag-el',selClass:'sel-el',title:'Elevate — Leadership & Impact',desc:'Rate each statement from 1 (strongly disagree) to 5 (strongly agree) based on your current confidence or consistency.',questions:['I mentor or support the growth of others in my organization.','I handle challenges with resilience and a positive mindset.','I model the behaviors and values I expect from others.','I inspire others through my words, actions, and example.']}
+];
+const strengthInsights=['Your self-awareness is a genuine leadership asset. You likely read situations and people well, and others may rely on you for grounded perspective.','Your commitment to learning and skill-building is a real differentiator. You approach gaps with initiative rather than avoidance.','Your ability to deliver results and build collaborative relationships sets you apart. People see you as someone who gets things done.','Your impact on others is your strongest dimension. You lead by example and bring out the best in the people around you.'];
+const growthInsights=['Deepening your self-awareness practice — through structured feedback, reflection, or coaching — would sharpen every other dimension of your leadership.','Building a more intentional development plan with measurable milestones would accelerate your growth significantly.','Strengthening your focus on measurable outcomes and strategic alignment would increase your visibility and influence.','Creating more intentional opportunities to mentor, model, and inspire others would expand your leadership footprint.'];
+const scoreDescs=['Self-awareness, reflection, values clarity','Skill building, initiative, learning agility','Consistent results, collaboration, alignment','Mentoring others, resilience, modeling leadership'];
+const scoreClasses=['sc-e','sc-d','sc-g','sc-el'];
+const scoreColors=['#1B3A6B','#0F6E56','#854F0B','#A32D2D'];
+
+let answers={},currentSection=0,userData={};
+
+function startAssessment(){
+  const first=document.getElementById('f-first').value.trim();
+  const last=document.getElementById('f-last').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const err=document.getElementById('lead-err');
+  if(!first||!last||!email||!email.includes('@')){err.style.display='block';return;}
+  err.style.display='none';
+  userData={first,last,email,name:first+' '+last};
+  currentSection=0;
+  renderSection();
+  show('s-questions');
+}
+
+function renderSection(){
+  const sec=sections[currentSection];
+  document.getElementById('sec-tag').textContent=sec.tag;
+  document.getElementById('sec-tag').className='section-tag '+sec.tagClass;
+  document.getElementById('sec-title').textContent=sec.title;
+  document.getElementById('sec-desc').textContent=sec.desc;
+  const pct=Math.round((currentSection/4)*100);
+  document.getElementById('prog-label').textContent='Section '+(currentSection+1)+' of 4';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('btn-back').style.visibility=currentSection===0?'hidden':'visible';
+  const c=document.getElementById('q-container');
+  c.innerHTML='';
+  sec.questions.forEach((q,qi)=>{
+    const idx=currentSection*4+qi;
+    const saved=answers[idx];
+    let btns='';
+    for(let v=1;v<=5;v++){
+      const sel=saved===v?' '+sec.selClass:'';
+      btns+='<button class="scale-btn'+sel+'" onclick="pick('+idx+','+v+',this,\''+sec.selClass+'\')">'+v+'</button>';
+    }
+    const d=document.createElement('div');
+    d.className='question-block';
+    d.innerHTML='<p class="q-num">Question '+(qi+1)+' of 4</p><p class="question-text">'+q+'</p><div class="scale-row">'+btns+'</div><div class="scale-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>';
+    c.appendChild(d);
+  });
+  checkNext();
+}
+
+function pick(idx,val,el,selClass){
+  answers[idx]=val;
+  el.parentElement.querySelectorAll('.scale-btn').forEach(b=>{b.className='scale-btn';});
+  el.className='scale-btn '+selClass;
+  checkNext();
+}
+
+function checkNext(){
+  const start=currentSection*4;
+  let ok=true;
+  for(let i=start;i<start+4;i++){if(answers[i]===undefined){ok=false;break;}}
+  const btn=document.getElementById('btn-next');
+  btn.disabled=!ok;
+  btn.textContent=currentSection===3?'See My Results →':'Continue →';
+}
+
+function nextSection(){
+  if(currentSection<3){currentSection++;renderSection();window.scrollTo(0,0);}
+  else{showResults();}
+}
+
+function prevSection(){
+  if(currentSection>0){currentSection--;renderSection();window.scrollTo(0,0);}
+}
+
+function showResults(){
+  const scores=sections.map((s,si)=>{let t=0;for(let i=si*4;i<si*4+4;i++)t+=(answers[i]||0);return t;});
+  const total=scores.reduce((a,b)=>a+b,0);
+  document.getElementById('res-name').textContent=userData.name;
+  document.getElementById('res-total').textContent=total;
+  const pct=Math.round((total/80)*100);
+  let summary='';
+  if(pct>=80)summary='Your results reflect a highly developed leadership profile. You are operating with strong self-awareness, deliberate growth, and meaningful impact on those around you.';
+  else if(pct>=60)summary='Your results show a solid leadership foundation with clear momentum. There are specific areas where focused development will accelerate your readiness for greater responsibility.';
+  else if(pct>=40)summary='Your results reveal important growth opportunities. Awareness of these gaps is the first step — and with intentional development, you can move quickly.';
+  else summary='Your results suggest you are early in your leadership development journey. Clarity on where to grow is a genuine competitive advantage.';
+  document.getElementById('res-summary').textContent=summary;
+  const grid=document.getElementById('score-grid');
+  grid.innerHTML='';
+  scores.forEach((s,i)=>{
+    const pct=Math.round((s/20)*100);
+    const card=document.createElement('div');
+    card.className='score-card '+scoreClasses[i];
+    card.innerHTML='<div class="score-top"><span class="score-label">'+sections[i].tag+'</span><span class="score-val">'+s+'/20</span></div><div class="score-track"><div class="score-fill" style="width:'+pct+'%;background:'+scoreColors[i]+'"></div></div><p class="score-desc">'+scoreDescs[i]+'</p>';
+    grid.appendChild(card);
+  });
+  const maxS=Math.max(...scores),minS=Math.min(...scores);
+  document.getElementById('res-strength').textContent=strengthInsights[scores.indexOf(maxS)];
+  document.getElementById('res-growth').textContent=growthInsights[scores.indexOf(minS)];
+  show('s-results');window.scrollTo(0,0);
+}
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+</script>
+</body>
+</html>
